@@ -20,7 +20,7 @@ services:
       - "deunhealth.restart.on.unhealthy=true"
 
   server:
-    image: ghcr.io/goauthentik/server:${AUTHENTIK_VERSION:-2026.8.1}
+    image: ghcr.io/goauthentik/server@sha256:8ede2075ea00592e74ebcbe2d61f6ec850acf655a606ebf6ddacd74e857444fb
     container_name: authentik-server
     restart: unless-stopped
     command: server
@@ -66,7 +66,7 @@ services:
       retries: 3
 
   worker:
-    image: ghcr.io/goauthentik/server:${AUTHENTIK_VERSION:-2026.8.1}
+    image: ghcr.io/goauthentik/server@sha256:8ede2075ea00592e74ebcbe2d61f6ec850acf655a606ebf6ddacd74e857444fb
     container_name: authentik-worker
     restart: unless-stopped
     command: worker
