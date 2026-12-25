@@ -1,7 +1,7 @@
 name: pangolin
 services:
   pangolin:
-    image: fosrl/pangolin:1.12.2
+    image: docker.io/fosrl/pangolin@sha256:110e3c2914ea481a66cee38270de41996b205c2846397b5eacdd5a9ae8f226a0
     container_name: pangolin
     restart: unless-stopped
     environment:
