@@ -3,7 +3,8 @@ services:
     extends:
       file: ../common.yml
       service: base
-    image: fosrl/newt:1.2.1
+    image: docker.io/fosrl/newt@sha256:aa3a80bf6e2f26cfe1190985f792e5f7e83f3a0ad8132c697d7052d3d53eda4d
+    command: ["newt", "--disable-clients", "--disable-ssh"]
     container_name: newt
     network_mode: host
     environment:

@@ -1,7 +1,7 @@
 name: pangolin
 services:
   pangolin:
-    image: docker.io/fosrl/pangolin@sha256:110e3c2914ea481a66cee38270de41996b205c2846397b5eacdd5a9ae8f226a0
+    image: docker.io/fosrl/pangolin:1.28.3@sha256:f62bc148d5fd4e10ab89fad781db015e75abd60a7d8c32f1f9dc4bbd07f8edd4
     container_name: pangolin
     restart: unless-stopped
     environment:
@@ -18,17 +18,16 @@ services:
       retries: 15
 
   gerbil:
-    image: fosrl/gerbil:1.2.2
+    image: fosrl/gerbil:1.6.1@sha256:5d64086055bf665972dd1396c086888b021a7b0d381a99035f299b4cf5bdecc8
     container_name: gerbil
     restart: unless-stopped
     depends_on:
       pangolin:
         condition: service_healthy
     command:
-      - --reachableAt=http://gerbil:3003
+      - --reachableAt=http://gerbil:3004
       - --generateAndSaveKeyTo=/var/config/gerbil/key
-      - --reportBandwidthTo=http://pangolin:3001/api/v1/gerbil/receive-bandwidth
-      - --remoteConfig=http://pangolin:3001/api/v1/gerbil/get-config
+      - --remoteConfig=http://pangolin:3001/api/v1/
     volumes:
       - ./config:/var/config
       - gerbil:/var/config/gerbil
@@ -41,7 +40,7 @@ services:
       - 80:80
 
   traefik:
-    image: traefik:v3.6.0
+    image: traefik:v3.8.3@sha256:f8fd1a477779237aff792056354dabf02f55178bb26a7aef79c8a9dfd7a4d491
     container_name: traefik
     restart: unless-stopped
     network_mode: service:gerbil # Ports appear on the gerbil service
