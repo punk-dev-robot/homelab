@@ -61,7 +61,7 @@ services:
       - ${APP_DATA}/pangolin/secrets:/secrets:ro
 
   crowdsec:
-    image: crowdsecurity/crowdsec:v1.8.0-debian
+    image: crowdsecurity/crowdsec:v1.8.3-debian@sha256:10fbb5e8c1cf5eac8e904f576e49877f074454361af2ab7aa35551bc68569007
     container_name: crowdsec
     restart: unless-stopped
     environment:
