@@ -1,6 +1,7 @@
 name: middleware-manager
 services:
   midman:
+    profiles: ["midman-manual"]
     image: hhftechnology/middleware-manager:v3.0.1
     container_name: midman
     restart: unless-stopped
